@@ -1,26 +1,93 @@
-menu "Example Configuration"
+menu "Base Control"
 
-    config ESP_WIFI_SSID
-        string "WiFi SSID"
-        default "myssid"
-        help
-            SSID (network name) for the example to connect to.
+    menu "Wi-Fi access point"
 
-    config ESP_WIFI_PASSWORD
-        string "WiFi Password"
-        default "mypassword"
-        help
-            WiFi password (WPA or WPA2) for the example to use.
-    config ESP_WIFI_CHANNEL
-        int "WiFi Channel"
-        range 1 13
-        default 1
-        help
-            WiFi channel (network channel) for the example to use.
+        config BASE_WIFI_SSID
+            string "Network name (SSID)"
+            default "ESP32_WebSocket"
+            help
+                Name of the Wi-Fi network the ESP32 creates.
 
-    config ESP_MAX_STA_CONN
-        int "Maximal STA connections"
-        default 4
-        help
-            Max number of the STA connects to AP.
+        config BASE_WIFI_PASSWORD
+            string "Password"
+            default "change-me-123"
+            help
+                WPA2/WPA3 password, 8 to 63 characters. Leave empty for an
+                open network (not recommended).
+
+        config BASE_WIFI_CHANNEL
+            int "Channel"
+            range 1 13
+            default 1
+
+        config BASE_WIFI_MAX_CLIENTS
+            int "Maximum connected devices"
+            range 1 10
+            default 4
+
+    endmenu
+
+    menu "Motor driver pins"
+
+        config BASE_PIN_DRIVE_EN_R
+            int "Drive motor R_EN"
+            range 0 33
+            default 18
+
+        config BASE_PIN_DRIVE_EN_L
+            int "Drive motor L_EN"
+            range 0 33
+            default 19
+
+        config BASE_PIN_DRIVE_FWD
+            int "Drive motor PWM, forward (R_PWM)"
+            range 0 33
+            default 5
+
+        config BASE_PIN_DRIVE_REV
+            int "Drive motor PWM, reverse (L_PWM)"
+            range 0 33
+            default 22
+
+        config BASE_PIN_STEER_LEFT
+            int "Steering motor PWM, left"
+            range 0 33
+            default 14
+
+        config BASE_PIN_STEER_RIGHT
+            int "Steering motor PWM, right"
+            range 0 33
+            default 12
+
+    endmenu
+
+    menu "Motor control"
+
+        config BASE_PWM_FREQ_HZ
+            int "PWM frequency (Hz)"
+            range 100 20000
+            default 4000
+
+        config BASE_DRIVE_DUTY_PERCENT
+            int "Drive motor duty cycle (%)"
+            range 0 100
+            default 50
+
+        config BASE_STEER_DUTY_PERCENT
+            int "Steering motor duty cycle (%)"
+            range 0 100
+            default 50
+
+        config BASE_FAILSAFE_TIMEOUT_MS
+            int "Failsafe timeout (ms)"
+            range 300 10000
+            default 1500
+            help
+                The motors stop if no message arrives from the web page for
+                this long, for example when the phone goes out of Wi-Fi range
+                or the browser tab is closed. The page sends a keep-alive
+                message every 500 ms.
+
+    endmenu
+
 endmenu

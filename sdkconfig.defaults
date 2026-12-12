@@ -1,1 +1,12 @@
-#
+CONFIG_IDF_TARGET="esp32"
+
+# 8 MB flash with the custom partition table (1 MB app, 2 MB SPIFFS)
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# WebSocket support in the HTTP server
+CONFIG_HTTPD_WS_SUPPORT=y
+
+# WPA3 for the access point (WPA2 devices can still connect)
+CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT=y
