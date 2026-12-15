@@ -4,6 +4,13 @@
 
 Wireless control of a mobile platform from a phone or laptop browser. The ESP32 creates its own Wi-Fi network, serves a control page stored in its flash (SPIFFS), and receives commands over a WebSocket. It drives one drive motor and one steering motor through H-bridge drivers such as the BTS7960.
 
+<p align="center">
+  <img src="docs/base_drive.gif" width="300" alt="The mobile base driving outdoors, steered from the phone control page">
+  &nbsp;
+  <img src="docs/phone_control.png" width="430" alt="The control page on a phone at 192.168.4.1, idle and then driving forward while steering left">
+</p>
+<p align="center"><sub>The base driving under control from the phone page (<a href="docs/base_drive.mp4">full clip</a>), and the page itself at 192.168.4.1.</sub></p>
+
 Built with **ESP-IDF 5.2** in C.
 
 ## Features
@@ -102,6 +109,7 @@ All settings are under `idf.py menuconfig` → **Base Control**:
 ## Limitations
 
 - Fixed speed: the duty cycle is set in `menuconfig`, not from the page.
+- Steering is driven open loop, with no position feedback.
 - The page is served over plain HTTP on the ESP32's own network, so anyone who knows the Wi-Fi password can drive the base.
 
 ## Credits
